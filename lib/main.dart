@@ -29,6 +29,12 @@ final ButtonStyle _elevatedButtonStyle = ElevatedButton.styleFrom(
   )
 );
 
+/*
+Used ChatGPT to help with a resuable app bar widget.
+Prompts: explain how to make a reusable app bar for different pages with their own titles and icon buttons. keep it simple and best practice for flutter
+Conversation: https://chatgpt.com/share/698a6674-1c50-8008-8220-6c4c5d74e6d5
+*/
+
 //APP BAR
 PreferredSizeWidget _buildAppBar({
   required String title,
@@ -86,6 +92,11 @@ class _MyAppState extends State<MyApp> {
     });
   }
 
+  /*
+  Used ChatGPT to help with exposing map data to other pages.
+  Prompt: explain how i can expose a private Map from a stateful widget to be read by other widgets but not modify it in Flutter
+  Conversation: https://chatgpt.com/share/698a69e7-c9bc-8008-a129-418066f55b82
+  */
   Map<int, int> get numberCounts => _numberCounts;
 
   @override
@@ -131,7 +142,7 @@ class HomePage extends StatefulWidget {
     required this.counts,
     required this.onReset,
     required this.lastNumber
-    });
+  });
 
   final String title;
   final void Function(int number) lastNumberGenerated;
@@ -144,6 +155,15 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin{
+  /*
+  Used ChatGPT to help with the animation and timer working together.
+  Prompts:
+  1: can you explain the timer class in flutter and using it to update state with setState
+  2: how does timer work with AnimationController
+  3: explain how i use a timer inside an animation
+  Conversation: https://chatgpt.com/share/698a624c-8990-8008-a250-e7ba3a002b72
+  */ 
+
   late AnimationController _controller;
   Timer? _timer;
   int? _rollingNumber;
@@ -197,7 +217,13 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
         icon: Icons.home_outlined
       ),
 
-      //Used ChatGPT to help with layout structure and spacing
+      /*
+      Used ChatGPT to help with layout structure and spacing
+      Prompts:
+      1. how to get 2 separate columns to fit nicely with consistent spacing on a screen page and avoid random value SizedBoxs? Help me understand what Flutter/dart prefers for the cleanest layout approach.
+      2. how to generate an indexed list for text? is using a for loop the best practice? or can i make a list
+      Conversation: https://chatgpt.com/share/698a5cbc-c854-8008-8318-7f29a2352f95
+      */
       body: Column(
         children: [
           Expanded(
@@ -237,6 +263,13 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
                 ElevatedButton(
                   style: _elevatedButtonStyle,
                   onPressed: () {
+                  /*
+                  Used ChatGPT to help with navigation and passing data between pages.
+                  Prompts:
+                  1. how to navigate between 2 pages in flutter using buttons and onPressed
+                  2. tell me about passing data such as a Map between pages
+                  Conversation: https://chatgpt.com/share/698a5ec0-9cc8-8008-b2b1-d883262965d3
+                  */
                     Navigator.push(
                       context,
                       MaterialPageRoute(
@@ -264,7 +297,7 @@ class StatisticsPage extends StatefulWidget {
     super.key, 
     required this.counts,
     required this.onReset
-    });
+  });
 
   final String title = "Statistics";
   final Map<int, int> counts;
@@ -287,7 +320,14 @@ class _StatisticsPageState extends State<StatisticsPage> {
         },
       ),
 
-      //Used ChatGPT to help with layout structure and spacing
+      /*
+      Used ChatGPT to help with layout structure and spacing, and to generate the list (same as above)
+      Prompts:
+      1. how to get 2 separate columns to fit nicely with consistent spacing on a screen page and avoid random value SizedBoxs? Help me understand what Flutter/dart prefers for the cleanest layout approach.
+      2. how to generate an indexed list for text? is using a for loop the best practice? or can i make a list
+      Conversation: https://chatgpt.com/share/698a5cbc-c854-8008-8318-7f29a2352f95
+      */
+
       body: Column(
         children: [
           Expanded(
@@ -307,6 +347,12 @@ class _StatisticsPageState extends State<StatisticsPage> {
                             'Number $number',
                             style: Theme.of(context).textTheme.bodyLarge,
                           ),
+
+                          /*
+                          Googled and recieved Gemini response for spacing in dart.
+                          Prompt: add spacing between columns in dart
+                          Conversation: https://share.google/aimode/b63Qvw9IggMV7tpW8
+                          */
                           const Spacer(),
                           Text(
                             '${widget.counts[number]} Times',
@@ -334,6 +380,14 @@ class _StatisticsPageState extends State<StatisticsPage> {
                 const SizedBox(height: 12),
                 ElevatedButton(
                   style: _elevatedButtonStyle,
+
+                  /*
+                  Used ChatGPT to help with navigation and passing data between pages. (same as above)
+                  Prompts:
+                  1. how to navigate between 2 pages in flutter using buttons and onPressed
+                  2. tell me about passing data such as a Map between pages
+                  Conversation: https://chatgpt.com/share/698a5ec0-9cc8-8008-b2b1-d883262965d3
+                  */
                   onPressed: () {
                     Navigator.pop(context);
                   },
